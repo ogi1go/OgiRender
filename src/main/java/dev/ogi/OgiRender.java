@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 public class OgiRender implements ModInitializer {
 	public static final String MOD_ID = "ogirender";
 
+    public final FontManager fontManager = new FontManager();
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -24,7 +25,11 @@ public class OgiRender implements ModInitializer {
                 "/assets/ogirender/textures/fonts/inter.json",
                 "/assets/ogirender/textures/fonts/inter.png"
         );
-
+        MsdfFont australianMiragesBold = MsdfLoader.load(
+                "AustralianMiragesBold",
+                "/assets/ogirender/textures/fonts/australian_mirages_bold.json",
+                "/assets/ogirender/textures/fonts/australian_mirages_bold.png"
+        );
         System.out.println(font.name());
         System.out.println(font.atlas());
         System.out.println(font.metrics());
@@ -37,6 +42,8 @@ public class OgiRender implements ModInitializer {
         MsdfGlyph glyph = font.getGlyph('A');
         Bounds bounds = glyph.atlasBounds();
 
+        fontManager.registerFont(australianMiragesBold);
+
         HudElementRegistry.addLast(
                 id("hud"),
                 (graphics, deltaTracker) -> {
@@ -48,7 +55,7 @@ public class OgiRender implements ModInitializer {
                     );
 
                     MsdfRenderer.draw(
-                            graphics, font,
+                            graphics, australianMiragesBold,
                             "OgiRender",
                             10, 45, 32, 0xFFAA88FF
                     );

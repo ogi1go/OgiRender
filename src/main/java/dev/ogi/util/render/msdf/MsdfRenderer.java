@@ -23,10 +23,9 @@ public class MsdfRenderer {
             float size,
             int color
     ) {
-        // Texture Setup
         Identifier textureId = Identifier.fromNamespaceAndPath(
                 "ogirender",
-                "textures/fonts/inter.png"
+                font.texturePath().replace("/assets/ogirender/", "")
         );
 
         var texture = Minecraft.getInstance()
