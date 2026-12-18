@@ -1,6 +1,9 @@
 package dev.ogi;
 
+import dev.ogi.util.render.Render2D;
 import dev.ogi.util.render.msdf.*;
+import dev.ogi.util.render.rectangle.RectangleQuad;
+import dev.ogi.util.render.rectangle.RectangleRenderer;
 import net.fabricmc.api.ModInitializer;
 
 
@@ -11,15 +14,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class OgiRender implements ModInitializer {
-	public static final String MOD_ID = "ogirender";
+    public static final String MOD_ID = "ogirender";
 
     public final FontManager fontManager = new FontManager();
 
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
-		LOGGER.info("Hello Fabric world!");
+    @Override
+    public void onInitialize() {
+        LOGGER.info("Hello Fabric world!");
         MsdfFont font = MsdfLoader.load(
                 "Inter",
                 "/assets/ogirender/textures/fonts/inter.json",
@@ -47,12 +50,20 @@ public class OgiRender implements ModInitializer {
         HudElementRegistry.addLast(
                 id("hud"),
                 (graphics, deltaTracker) -> {
-
-                    MsdfRenderer.draw(
-                            graphics, font,
-                            "Hello World!",
-                            10, 10, 24, 0xFFFFFFFF
-                    );
+                    Render2D.text(graphics)
+                            .font(font)
+                            .text("OgiRender")
+                            .position(45, 45)
+                            .size(15)
+                            .color(0xFFFFFFFF)
+                            .draw();
+                    Render2D.text(graphics)
+                            .font(font)
+                            .text("Hello world!")
+                            .position(10, 10)
+                            .size(15)
+                            .color(0xFFFFFFFF)
+                            .draw();
 
                     MsdfRenderer.draw(
                             graphics, australianMiragesBold,
@@ -65,11 +76,18 @@ public class OgiRender implements ModInitializer {
                             "Custom MSDF Engine",
                             10, 90, 14, 0xFF55FF55
                     );
+                    RectangleQuad quad = Render2D.rectangle(graphics)
+                            .bounds(10, 10, 100, 50)
+                            .radius(8)
+                            .color(0xFFFFFFFF)
+                            .build();
+
+                    RectangleRenderer.draw(graphics, quad);
                 }
         );
-	}
+    }
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
-	}
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
 }

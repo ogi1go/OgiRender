@@ -12,6 +12,7 @@ public interface GuiGraphicsExtractorAccessor {
     GuiRenderState ogi$getGuiRenderState();
 
     @Accessor("scissorStack")
+
     GuiGraphicsExtractor.ScissorStack ogi$getScissorStack();
 
 }

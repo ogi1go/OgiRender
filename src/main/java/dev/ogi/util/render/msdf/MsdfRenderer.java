@@ -37,18 +37,14 @@ public class MsdfRenderer {
                 texture.getSampler()
         );
 
-        // Accessor
         GuiGraphicsExtractorAccessor accessor =
                 (GuiGraphicsExtractorAccessor) graphics;
 
-        // Scissor
         ScreenRectangle scissorArea =
                 accessor.ogi$getScissorStack().peek();
 
-        // Pose Matrix
         Matrix3x2f pose = new Matrix3x2f(graphics.pose());
 
-        // Geometry
         MsdfAtlas atlas = font.atlas();
 
         List<MsdfQuad> quads = new ArrayList<>();
@@ -102,7 +98,6 @@ public class MsdfRenderer {
             return;
         }
 
-        // Bounds
         ScreenRectangle bounds = calculateBounds(
                 quads,
                 pose,
@@ -113,7 +108,6 @@ public class MsdfRenderer {
             return;
         }
 
-        // Render State
         MsdfRenderState state = new MsdfRenderState(
                 MsdfPipeline.MSDF,
                 textureSetup,
@@ -123,7 +117,6 @@ public class MsdfRenderer {
                 bounds
         );
 
-        // Submit geometry
         accessor.ogi$getGuiRenderState()
                 .addGuiElement(state);
     }
