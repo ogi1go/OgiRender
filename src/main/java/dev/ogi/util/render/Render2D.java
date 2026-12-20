@@ -1,8 +1,7 @@
 package dev.ogi.util.render;
 
 
-import dev.ogi.util.render.builder.RectangleBuilder;
-import dev.ogi.util.render.builder.TextBuilder;
+import dev.ogi.util.render.builder.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 
@@ -12,8 +11,26 @@ public final class Render2D {
         return new TextBuilder(graphics);
     }
 
-    public  static RectangleBuilder rectangle(GuiGraphicsExtractor graphics) {
+    public static RectangleBuilder rectangle(GuiGraphicsExtractor graphics) {
         return new RectangleBuilder(graphics);
+    }
+
+    public static BlurBuilder blur(GuiGraphicsExtractor graphics) {
+        return new BlurBuilder(graphics);
+    }
+
+    public static LiquidGlassBuilder liquidGlass(GuiGraphicsExtractor graphics) {
+        return new LiquidGlassBuilder(graphics);
+    }
+
+    public static ImageBuilder image(GuiGraphicsExtractor graphics) {
+        return new ImageBuilder(graphics);
+    }
+
+    public static ShadowBuilder shadow(GuiGraphicsExtractor graphics) {
+
+        return new ShadowBuilder(graphics);
+
     }
 
 }

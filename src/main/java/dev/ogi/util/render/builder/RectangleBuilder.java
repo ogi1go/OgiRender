@@ -3,6 +3,7 @@ package dev.ogi.util.render.builder;
 import dev.ogi.util.render.rectangle.RectangleQuad;
 import dev.ogi.util.render.rectangle.RectangleStyle;
 import dev.ogi.util.render.rectangle.RectangleRenderer;
+import dev.ogi.util.render.rectangle.RectangleType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.Objects;
@@ -112,6 +113,10 @@ public final class RectangleBuilder {
     }
 
     public RectangleQuad build() {
+        return build(RectangleType.RECTANGLE, 0, 0);
+    }
+
+    RectangleQuad build(RectangleType type, float refraction, float blurRadius) {
         if (!Float.isFinite(x) || !Float.isFinite(y)
                 || !Float.isFinite(width)
                 || !Float.isFinite(height)
@@ -137,7 +142,8 @@ public final class RectangleBuilder {
                 Math.min(borderWidth, maxRadius),
                 borderColor,
 
-                smoothness
+                smoothness,
+                type
         );
 
         return new RectangleQuad(
@@ -145,7 +151,7 @@ public final class RectangleBuilder {
                 y,
                 x + width,
                 y + height,
-                style
+                style, refraction, blurRadius
         );
     }
 

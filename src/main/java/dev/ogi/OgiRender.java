@@ -1,6 +1,7 @@
 package dev.ogi;
 
 import dev.ogi.util.render.Render2D;
+import dev.ogi.util.render.builder.ImageBuilder;
 import dev.ogi.util.render.msdf.*;
 import dev.ogi.util.render.rectangle.RectangleQuad;
 import dev.ogi.util.render.rectangle.RectangleRenderer;
@@ -50,10 +51,39 @@ public class OgiRender implements ModInitializer {
         HudElementRegistry.addLast(
                 id("hud"),
                 (graphics, deltaTracker) -> {
+//                    RectangleQuad quad = Render2D.rectangle(graphics)
+//                            .bounds(10, 10, 100, 50)
+//                            .radius(8)
+//                            .color(0xFFFFFFFF)
+//                            .build();
+                    RectangleQuad quad = Render2D.blur(graphics)
+                            .bounds(10, 10, 100, 50)
+                            .radius(8)
+                            .color(0xFFFFFFFF)
+                            .build();
+
+                    RectangleRenderer.draw(graphics, quad);
+
+                    Render2D.liquidGlass(graphics)
+                            .bounds(120, 10, 110, 50)
+                            .radius(14)
+                            .refraction(18)
+                            .blurRadius(2.5f)
+                            .horizontalGradient(0xFFBDEAFF, 0xFFE1CBFF)
+                            .draw();
+
+                    Render2D.text(graphics)
+                            .font(font)
+                            .text("Liquid Glass")
+                            .position(133, 26)
+                            .size(14)
+                            .color(0xFFFFFFFF)
+                            .draw();
+
                     Render2D.text(graphics)
                             .font(font)
                             .text("OgiRender")
-                            .position(45, 45)
+                            .position(15, 28)
                             .size(15)
                             .color(0xFFFFFFFF)
                             .draw();
@@ -76,13 +106,28 @@ public class OgiRender implements ModInitializer {
                             "Custom MSDF Engine",
                             10, 90, 14, 0xFF55FF55
                     );
-                    RectangleQuad quad = Render2D.rectangle(graphics)
-                            .bounds(10, 10, 100, 50)
-                            .radius(8)
-                            .color(0xFFFFFFFF)
-                            .build();
 
-                    RectangleRenderer.draw(graphics, quad);
+                    Render2D.shadow(graphics)
+                            .position(10, 112)
+                            .size(100, 100)
+                            .radius(15)
+                            .blur(6)
+                            .spread(2)
+                            .offset(0, 4)
+                            .color(0xAA000000)
+                            .draw();
+
+
+                    Render2D.image(graphics)
+                            .texture(Identifier.fromNamespaceAndPath(
+                                    "ogirender", "textures/gui/cat.png"
+                            ))
+                            .position(10, 112)
+                            .size(100, 100)
+                            .radius(15)
+                            .smoothness(1.0f)
+                            .color(0xFFFFFFFF)
+                            .draw();
                 }
         );
     }

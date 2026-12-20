@@ -1,5 +1,6 @@
 package dev.ogi.util.render.rectangle;
 
+
 public record RectangleStyle(
         float topLeftRadius,
         float topRightRadius,
@@ -14,5 +15,6 @@ public record RectangleStyle(
         float borderWidth,
         int borderColor,
 
-        float smoothness
+        float smoothness,
+        RectangleType type
 ) {}
