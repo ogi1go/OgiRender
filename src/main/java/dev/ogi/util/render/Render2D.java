@@ -15,6 +15,10 @@ public final class Render2D {
         return new RectangleBuilder(graphics);
     }
 
+    public static OutlineBuilder outline(GuiGraphicsExtractor graphics) {
+        return new OutlineBuilder(graphics);
+    }
+
     public static BlurBuilder blur(GuiGraphicsExtractor graphics) {
         return new BlurBuilder(graphics);
     }

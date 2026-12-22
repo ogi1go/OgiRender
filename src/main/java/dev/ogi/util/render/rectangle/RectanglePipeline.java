@@ -34,6 +34,15 @@ public final class RectanglePipeline {
                     .build()
     );
 
+    public static final RenderPipeline OUTLINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
+                    .withLocation(id("pipeline/outline"))
+                    .withVertexShader(id("core/liquid_glass"))
+                    .withFragmentShader(id("core/outline"))
+                    .withVertexBinding(0, GLASS_FORMAT)
+                    .build()
+    );
+
     public static final RenderPipeline BLUR = RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
                     .withLocation(id("pipeline/blur"))

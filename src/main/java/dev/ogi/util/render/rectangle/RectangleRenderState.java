@@ -21,7 +21,8 @@ public record RectangleRenderState(
 
     @Override
     public TextureSetup textureSetup() {
-        return pipeline == RectanglePipeline.RECTANGLE ? TextureSetup.noTexture() : BlurBackground.texture();
+        return pipeline == RectanglePipeline.RECTANGLE || pipeline == RectanglePipeline.OUTLINE
+                ? TextureSetup.noTexture() : BlurBackground.texture();
     }
 
     @Override
@@ -55,6 +56,8 @@ public record RectangleRenderState(
         var vertex = consumer.addVertexWith2DPose(pose, x, y);
         if (pipeline == RectanglePipeline.LIQUID_GLASS) {
             vertex.setUv3(quad.refraction(), quad.blurRadius());
+        } else if (pipeline == RectanglePipeline.OUTLINE) {
+            vertex.setUv3(quad.style().borderWidth(), 0.0f);
         }
         return vertex;
     }

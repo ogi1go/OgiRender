@@ -128,6 +128,14 @@ public class OgiRender implements ModInitializer {
                             .smoothness(1.0f)
                             .color(0xFFFFFFFF)
                             .draw();
+
+                    Render2D.outline(graphics)
+                            .bounds(10, 10, 150, 50)
+                            .radius(8)
+                            .thickness(1.5f)
+                            .color(0xFFFFFFFF)
+                            .smoothness(1.0f)
+                            .draw();
                 }
         );
     }

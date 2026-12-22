@@ -27,6 +27,7 @@ public class RectangleRenderer {
         }
         var pipeline = switch (quad.style().type()) {
             case RECTANGLE -> RectanglePipeline.RECTANGLE;
+            case OUTLINE -> RectanglePipeline.OUTLINE;
             case BLUR -> RectanglePipeline.BLUR;
             case LIQUID_GLASS -> RectanglePipeline.LIQUID_GLASS;
         };
